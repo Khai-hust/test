@@ -2,7 +2,6 @@ import "./luyendeToanTSA.css";
 import { useEffect, useState, useRef, useCallback } from "react";
 import logo1 from "./tsa.png";
 import { Data } from "./Data1";
-import { DataImg } from "./DataImg";
 
 /* ===================== MEMO COMPONENTS ===================== */
 import { QuestionContent, QuestionButton, MarkButton } from "./ok.jsx";
@@ -21,7 +20,6 @@ function App() {
 
   const [indexQues, changeIndexQues] = useState(0);
   const [, forceRerender] = useState(0);
-  const [nop, changeNopBai] = useState(false);
   const [childFirst, changeChildFirst] = useState(0);
   const [childSecond, changeChildSecond] = useState(0);
 
@@ -171,49 +169,8 @@ function App() {
   const handlePrev = () => indexQues > 0 && changeIndexQues(indexQues - 1);
   const handleNext = () => indexQues < 39 && changeIndexQues(indexQues + 1);
 
-  // --- Logic Fullscreen (giữ nguyên) ---
-  const [isFull, setIsFull] = useState(false);
-  const enterFullscreen = () => {
-    const el = document.documentElement;
-    if (el.requestFullscreen) el.requestFullscreen();
-    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-  };
-
-  useEffect(() => {
-    const onChange = () => {
-      setIsFull(
-        !!(document.fullscreenElement || document.webkitFullscreenElement),
-      );
-    };
-    document.addEventListener("fullscreenchange", onChange);
-    document.addEventListener("webkitfullscreenchange", onChange);
-    return () => {
-      document.removeEventListener("fullscreenchange", onChange);
-      document.removeEventListener("webkitfullscreenchange", onChange);
-    };
-  }, []);
-
   return (
     <>
-      {/* Màn hình chờ/Fullscreen button (giữ nguyên) */}
-      {!isFull && !nop && (
-        <div className="div__click--to--hire">
-          <h2>Trải nghiệm làm bài tốt nhất!</h2>
-          <button className="btn-ok" onClick={enterFullscreen}>
-            Tiếp tục / Màn hình
-          </button>
-        </div>
-      )}
-
-      {nop && (
-        <div className="div__click--to--hire">
-          <h2>Bạn xác nhận nộp bài chứ?</h2>
-          <a className="btn-ok" href="/">
-            Tiếp tục / Màn hình
-          </a>
-        </div>
-      )}
-
       <header>
         <button className="menu-toggle" onClick={() => setIsMenuOpen(true)}>
           ☰ Danh sách câu
@@ -236,7 +193,7 @@ function App() {
             </article>
             <article className="article__intro--2">
               <h4 className="h4__234">Họ tên</h4>
-              <span>ok</span>
+              <span>nguyen van khi</span>
             </article>
           </div>
 
@@ -247,12 +204,7 @@ function App() {
                 {/* --- Thay đổi: Hiển thị tổng thời gian đếm ngược --- */}
                 {formatTime(totalSeconds)}
               </span>
-              <button
-                onClick={() => changeNopBai(true)}
-                className="submit-btn-red"
-              >
-                Nộp bài
-              </button>
+              <button className="submit-btn-red">Nộp bài</button>
             </div>
           </div>
 
@@ -348,7 +300,7 @@ function App() {
             &lt;
           </button>
           <button onClick={handleNext} className="btn-next" title="Câu sau">
-            Câu tiếp &gt;
+            <p>Câu tiếp</p> &gt;
           </button>
         </div>
 

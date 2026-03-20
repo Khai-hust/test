@@ -3,17 +3,6 @@
 // 6,8:mảng ["..","..."]
 const Data = [
   {
-    ques: "Trong mặt phẳng Oxy, phương trình nào sau đây là phương trình của đường tròn?",
-    options: [
-      "x² + 2y² – 4x – 8y + 1 = 0",
-      "x² + y² – 4x + 6y – 12 = 0",
-      "x² + y² – 2x – 8y + 20 = 0",
-      "x²/4 + y²/2 = 1",
-    ],
-    answer: "2",
-    kind: 1,
-  },
-  {
     ques: "Trong không gian Oxyz, cho mặt cầu (S): (x + 4)² + (y – 1)² + z² = 4. Tọa độ tâm và bán kính của mặt cầu (S) là:",
     options: [
       "I(−4; 1; 0), R = 2",
@@ -21,7 +10,8 @@ const Data = [
       "I(4; −1; 0), R = 2",
       "I(4; −1; 0), R = 4",
     ],
-    answer: "0",
+    answer: 0,
+    textAnswer : "Đây là phần nội dung đáp án",
     kind: 1,
   },
   {
@@ -29,7 +19,8 @@ const Data = [
     ques1:
       "Trong không gian Oxyz, cho mặt cầu (S): (x + 4)² + (y – 1)² + z² = 4. Tọa độ tâm và bán kính của mặt cầu (S) là:",
     options: ["Đúng", "Sai"],
-    answer: "0",
+    answer: 0,
+    textAnswer : "Đây là phần nội dung đáp án",
     kind: 2,
   },
   {
@@ -41,13 +32,15 @@ const Data = [
       "I(4; −1; 0), R = 2",
       "I(4; −1; 0), R = 4",
     ],
-    answer: [1, 0, 1, 0],
+    answer: 1, 
+    textAnswer : "Đây là phần nội dung đáp án",
     kind: 3,
   },
   {
     ques: "Trong không gian Oxyz, cho mặt cầu (S): (x + 4)² + (y – 1)² + z² = 4. Tọa độ tâm và bán kính của mặt cầu (S) là:",
     options: ["(1) đây là đề thi tsa", "(2)", "(3)", "(4)", "(5)", "(6)"],
-    answer: [1, 0, 0, 0, 1, 1],
+    answer: 1, 
+      textAnswer : "Đây là phần nội dung đáp án",
     kind: 4,
   },
   {
@@ -69,7 +62,8 @@ const Data = [
         s2: "cm²",
       },
     ],
-    answer: "0",
+    answer: 0,
+    textAnswer : "Đây là phần nội dung đáp án",
     kind: 5, // dành cho những câu có gạch đầu dòng
   },
   {
@@ -84,7 +78,8 @@ const Data = [
         s2: "cạnh",
       },
     ],
-    answer: "0",
+    answer: 0,
+    textAnswer : "Đây là phần nội dung đáp án",
     kind: 6,
   },
   {
@@ -98,7 +93,8 @@ const Data = [
       "với công việc của mình. Không phải anh bất hiếu không muốn bên cha nhưng sức ép của những người có địa vị đã dồn ép anh phải thực hiện tốt công việc. Tác giả Nguyễn Công Hoan đã lên án xã hội Việt Nam lúc bấy giờ, nói lên những",
       "sau ánh đèn sân khấu hào quang của người nghệ sĩ, sự hy sinh cao cả của người nghệ sĩ cho khán giả và cuộc đời để từ đó chúng ta càng biết trân trọng những người nghệ sĩ hơn.",
     ],
-    answer: "0",
+    answer: 0,
+    textAnswer : "Đây là phần nội dung đáp án",
     kind: 7,
   },
   {
@@ -109,139 +105,9 @@ const Data = [
       "với công việc của mình. Không phải anh bất hiếu không muốn bên cha nhưng sức ép của những người có địa vị đã dồn ép anh phải thực hiện tốt công việc. Tác giả Nguyễn Công Hoan đã lên án xã hội Việt Nam lúc bấy giờ, nói lên những",
     ],
     answer: "0",
+    textAnswer : "Đây là phần nội dung đáp án",
     kind: 8,
   },
-  {
-    options: [64, 32, 4],
-    ques: "Cho hình lập phưng có cạnh 10cm",
-    ques1:
-      "Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:",
-    optionsQues: [
-      { s1: "Độ dài đường chéo bằng", s2: "cm" },
-      { s1: "Diện tích đường cong bằng", s2: "cm²" },
-      { s1: "Diện tích hình thang bằng", s2: "cm²" },
-    ],
-    answer: "0",
-    kind: 5,
-  },
-  {
-    options: [64, 32, 4],
-    ques: "Cho hình lập phưng có cạnh 10cm",
-    ques1:
-      "Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:",
-    optionsQues: [
-      { s1: "Độ dài đường chéo bằng", s2: "cm" },
-      { s1: "Diện tích đường cong bằng", s2: "cm²" },
-      { s1: "Diện tích hình thang bằng", s2: "cm²" },
-    ],
-    answer: "0",
-    kind: 5,
-  },
-  {
-    options: [64, 32, 4],
-    ques: "Cho hình lập phưng có cạnh 10cm",
-    ques1:
-      "Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:",
-    optionsQues: [
-      { s1: "Độ dài đường chéo bằng", s2: "cm" },
-      { s1: "Diện tích đường cong bằng", s2: "cm²" },
-      { s1: "Diện tích hình thang bằng", s2: "cm²" },
-    ],
-    answer: "0",
-    kind: 5,
-  },
-  {
-    options: [64, 32, 4],
-    ques: "Cho hình lập phưng có cạnh 10cm",
-    ques1:
-      "Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:",
-    optionsQues: [
-      { s1: "Độ dài đường chéo bằng", s2: "cm" },
-      { s1: "Diện tích đường cong bằng", s2: "cm²" },
-      { s1: "Diện tích hình thang bằng", s2: "cm²" },
-    ],
-    answer: "0",
-    kind: 5,
-  },
-  {
-    options: [64, 32, 4],
-    ques: "Cho hình lập phưng có cạnh 10cm",
-    ques1:
-      "Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:",
-    optionsQues: [
-      { s1: "Độ dài đường chéo bằng", s2: "cm" },
-      { s1: "Diện tích đường cong bằng", s2: "cm²" },
-      { s1: "Diện tích hình thang bằng", s2: "cm²" },
-    ],
-    answer: "0",
-    kind: 5,
-  },
-  {
-    options: [64, 32, 4],
-    ques: "Cho hình lập phưng có cạnh 10cm",
-    ques1:
-      "Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:",
-    optionsQues: [
-      { s1: "Độ dài đường chéo bằng", s2: "cm" },
-      { s1: "Diện tích đường cong bằng", s2: "cm²" },
-      { s1: "Diện tích hình thang bằng", s2: "cm²" },
-    ],
-    answer: "0",
-    kind: 5,
-  },
-  {
-    options: [64, 32, 4],
-    ques: "Cho hình lập phưng có cạnh 10cm",
-    ques1:
-      "Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:",
-    optionsQues: [
-      { s1: "Độ dài đường chéo bằng", s2: "cm" },
-      { s1: "Diện tích đường cong bằng", s2: "cm²" },
-      { s1: "Diện tích hình thang bằng", s2: "cm²" },
-    ],
-    answer: "0",
-    kind: 5,
-  },
-  {
-    options: [64, 32, 4],
-    ques: "Cho hình lập phưng có cạnh 10cm",
-    ques1:
-      "Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:",
-    optionsQues: [
-      { s1: "Độ dài đường chéo bằng", s2: "cm" },
-      { s1: "Diện tích đường cong bằng", s2: "cm²" },
-      { s1: "Diện tích hình thang bằng", s2: "cm²" },
-    ],
-    answer: "0",
-    kind: 5,
-  },
-  {
-    options: [64, 32, 4],
-    ques: "Cho hình lập phưng có cạnh 10cm",
-    ques1:
-      "Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:",
-    optionsQues: [
-      { s1: "Độ dài đường chéo bằng", s2: "cm" },
-      { s1: "Diện tích đường cong bằng", s2: "cm²" },
-      { s1: "Diện tích hình thang bằng", s2: "cm²" },
-    ],
-    answer: "0",
-    kind: 5,
-  },
-  {
-    options: [64, 32, 4],
-    ques: "Cho hình lập phưng có cạnh 10cm",
-    ques1:
-      "Kéo ô thích hợp thả vào vị trí tương ứng để hoàn thành các câu sau:",
-    optionsQues: [
-      { s1: "Độ dài đường chéo bằng", s2: "cm" },
-      { s1: "Diện tích đường cong bằng", s2: "cm²" },
-      { s1: "Diện tích hình thang bằng", s2: "cm²" },
-    ],
-    answer: "0",
-    kind: 5,
-  },
-
   // (đã đủ 31 object)
 ];
 export { Data };

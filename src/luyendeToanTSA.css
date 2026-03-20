@@ -81,8 +81,8 @@
   display: flex;
   align-items: center;
   /* Giữ nguyên ý đồ dịch chuyển của bạn nhưng dùng đơn vị linh hoạt hơn */
-  margin-top: -0.9375rem; /* Tương đương -15px */
-  margin-left: -0.625rem; /* Tương đương -10px */
+  margin-top: -0.9rem; /* Tương đương -15px */
+  margin-left: -0.15rem;
 
   /* Quan trọng để Responsive */
   flex-wrap: nowrap; /* Giữ logo và chữ trên cùng 1 hàng */
@@ -97,7 +97,7 @@
   /* height: 300px;  */
   padding-bottom: 1.875rem;
   padding-top: 0.625rem;
-  margin-top: -0.625rem; /* Tương đương -10px */
+  margin-top: -1rem;
   /* transform: translateY(-30px); */
 }
 .btn__save {
@@ -149,9 +149,9 @@
   margin-top: 0.9rem;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  margin-left: 3.44rem;
+  margin-left: 2rem;
   row-gap: 0.6rem;
-  column-gap: 0.9rem;
+  column-gap: 0.2rem;
 }
 .nav {
   height: 53%;
@@ -261,7 +261,7 @@
 .article__intro {
   width: 90%;
   max-width: 80rem; /* 800px */
-  margin: 1.5rem auto 0 auto; /* 23px */
+  margin: 1rem auto 0 auto; /* 23px */
 }
 .article__intro span {
   display: block;
@@ -271,12 +271,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-.article__intro--2 {
-  /* Thay vì dùng transform gây lỗi khoảng trống rỗng, 
-     dùng margin-top âm để kéo dòng này lên sát tiêu đề h2 */
-  /* margin-top: -12px; */
-  margin-top: 1rem;
 }
 .h2__229 {
   font-weight: 600;
@@ -294,14 +288,15 @@
   justify-content: space-between;
 
   /* Giữ nguyên tỉ lệ 85% */
-  width: 85%;
+  width: 90%;
 
   /* Quy đổi 35px sang rem để linh hoạt hơn (35 / 16 = 2.1875rem) */
   margin-left: 2.1875rem;
 
   /* Quan trọng: Ngăn chặn việc 85% + 35px gây tràn màn hình */
   max-width: calc(100% - 3rem);
-  margin-top: 2.2rem;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
   /* Nếu bạn cần dùng lại transform thì nên dùng rem cho ổn định */
   /* transform: translateY(-0.5rem); */
 }
@@ -331,7 +326,7 @@
 }
 /* -------------------------------------------- */
 footer {
-  position: absolute;
+  position: fixed;
   bottom: 3%;
   display: flex;
   align-items: center;
@@ -356,10 +351,12 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 10;
 }
 
 /* nút câu tiếp */
 .btn-next {
+  z-index: 10;
   background: #1a2b6b; /* xanh đậm giống TSA */
   color: white;
   padding: 0 1.11rem;
@@ -455,7 +452,7 @@ footer {
 .btn-box-container {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
-  gap: 10px;
+  gap: 0.625rem;
   height: 2.1rem;
   margin-left: 2rem;
   /* transform: translateX(50px) translateY(5px); */
@@ -712,10 +709,13 @@ footer {
 @media (max-width: 1199.98px) {
   .time__father {
     margin-left: 1rem;
-    width: 110%;
+    /* width: 110%; */
   }
   .question {
     width: 57.5%;
+  }
+  .div__276 {
+    display: none;
   }
   .div__nav {
     width: 35%;
@@ -724,9 +724,16 @@ footer {
 
 /* <= 992px  (lg ↓) */
 @media (max-width: 999.98px) {
+  .div__276 {
+    display: flex;
+  }
+  .div__click--to--hire {
+    display: none;
+  }
   .menu-toggle {
+    z-index: 10;
     display: block;
-    position: absolute;
+    position: fixed;
     right: 0;
     bottom: 3%;
     padding: 0.5rem 0.94rem;
@@ -761,7 +768,7 @@ footer {
     display: block;
     position: absolute;
     top: 0.625rem;
-    left: 0.625rem;
+    right: 0rem;
     font-size: 2rem;
     background: none;
     border: none;
@@ -773,20 +780,112 @@ footer {
     width: 92%; /* Mở rộng câu hỏi ra vì không còn bị cột nav chiếm chỗ */
     margin: 0.625rem auto;
   }
-  .div__nav{
+  .div__nav {
     width: 50%;
   }
 }
 
 /* <= 768px  (md ↓) */
 @media (max-width: 767.98px) {
-  .div__nav{
+  .div__nav {
     width: 60%;
+  }
+  .article__intro {
+    margin-top: 0;
   }
 }
 
 /* <= 576px  (sm ↓) */
 @media (max-width: 575.98px) {
+  .img__218 {
+    /* 1. Đặt chiều cao linh hoạt, xấp xỉ 2 dòng chữ */
+    width: 6.5rem; /* Khoảng 40px, tùy chỉnh theo ý bạn */
+    /* 2. Chiều rộng tự động co giãn theo chiều cao để giữ tỉ lệ ảnh */
+    height: auto;
+
+    /* 3. Đảm bảo ảnh không bị méo */
+    object-fit: contain;
+
+    /* 4. Quan trọng: Ngăn Flexbox bóp méo ảnh khi thiếu không gian */
+    flex-shrink: 0;
+  }
+  .div__nav {
+    width: 80%;
+  }
+  .div__351 p {
+    display: none;
+  }
+  .question {
+    margin-top: -2rem;
+    padding-bottom: 5rem;
+  }
+  .div__304 p {
+    width: 65%;
+  }
+  .div__box--active {
+    grid-template-columns: repeat(1, 1.5fr);
+  }
+  .btn-box-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    height: 4.5rem;
+  }
+  .btn-option {
+    width: 80%;
+  }
+
+  .ok__24,
+  .judge-wrapper,
+  .div__box--active,
+  .ok__145,
+  .ul__kind5,
+  .ok__294,
+  .ok__250 {
+    margin-left: 2.2rem;
+  }
+  .nav-buttons {
+    display: flex;
+    /* gap: 0.21rem; */
+    margin-left: 0rem;
+  }
+  .btn-next p {
+    display: none;
+  }
+  .time__father {
+    font-size: 0.7rem;
+    margin-top: 0.2rem;
+    /* margin-left: 0; */
+
+    /* Giữ nguyên tỉ lệ 85% */
+
+    /* Quy đổi 35px sang rem để linh hoạt hơn (35 / 16 = 2.1875rem) */
+
+    /* Quan trọng: Ngăn chặn việc 85% + 35px gây tràn màn hình */
+    /* max-width: calc(100% - 3rem); */
+    /* Nếu bạn cần dùng lại transform thì nên dùng rem cho ổn định */
+    /* transform: translateY(-0.5rem); */
+  }
+  .h3__240 {
+    font-weight: 400;
+  }
+  .span__242 {
+    font-size: 0.8rem;
+  }
+  .submit-btn-red {
+    padding: 0.5rem 0.9rem; /* tỷ lệ giống hệt trong hình */
+    /* margin-left: 0.1rem; */
+  }
+  .nav {
+    /* font-size: smaller; */
+  }
+  .color,
+  .grid {
+    margin-left: 1rem;
+    margin-top: 1rem;
+  }
+  .h4__234 {
+    font-size: 0.7rem;
+  }
 }
 /* 4. Xử lý phần kéo thả (Kind 5) trên màn hình cảm ứng */
 @media (pointer: coarse) {

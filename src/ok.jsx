@@ -420,22 +420,32 @@ const QuestionContent = memo(
 
     if (data.kind === 5) {
       return (
-        <AnswerOption5
-          data={data}
-          selected={selected}
-          indexK5={indexQues}
-          handleDrop={handleDropKind5} // <--- truyền prop
-        />
+        <>
+          {DataImg[indexQues] !== 0 && (
+            <img className="imgQ" loading="lazy" src={DataImg[indexQues]} />
+          )}
+          <AnswerOption5
+            data={data}
+            selected={selected}
+            indexK5={indexQues}
+            handleDrop={handleDropKind5} // <--- truyền prop
+          />
+        </>
       );
     }
     if (data.kind === 7) {
       return (
-        <AnswerOption7
-          data={data}
-          selected={selected}
-          indexK5={indexQues}
-          handleDrop={handleDropKind5} // <--- truyền prop
-        />
+        <>
+          {DataImg[indexQues] !== 0 && (
+            <img className="imgQ" loading="lazy" src={DataImg[indexQues]} />
+          )}
+          <AnswerOption7
+            data={data}
+            selected={selected}
+            indexK5={indexQues}
+            handleDrop={handleDropKind5} // <--- truyền prop
+          />
+        </>
       );
     }
 
